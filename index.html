@@ -6,13 +6,13 @@
 <title>Binetnaa Bledna | Dons aux familles dans le besoin</title>
 <meta name="description" content="Association à but non lucratif qui collecte et distribue des dons aux familles dans le besoin.">
 <link rel="icon" href="assets/logo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#14164a;--red:#d5000f;--sun:#fec52e;--paper:#fff}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font:400 1.06rem/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:"Josefin Sans",sans-serif;line-height:1.1}
+body{font:400 1.06rem/1.65 "Montserrat",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Montserrat",sans-serif;line-height:1.1}
 h1{font-size:clamp(2.3rem,6vw,4.4rem)}h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:1rem}h3{margin-bottom:.4rem}
 img{max-width:100%;display:block}a{color:inherit}
 a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -32,33 +32,63 @@ section{padding:4.5rem 0}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 figcaption{margin-top:.6rem}
 .help{background:var(--ink);color:#fff}
-.help .two{align-items:start}.help h3{color:var(--sun);font-size:1.5rem}.help p{margin-bottom:1.2rem}
+.help .two{align-items:start}.help h3{font-size:1.25rem}.help p{margin-bottom:1.2rem}
 address{font-style:normal}
 footer{border-top:6px solid var(--sun);padding:1.5rem 0;font-size:.95rem}
 @media(max-width:600px){header{position:static}.hero img{border-radius:100px 100px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.wrap{width:min(1100px,100% - 2.5rem)}
+h2{text-align:center;margin-bottom:2rem}
+.hero{position:relative;min-height:min(82vh,720px);display:flex;align-items:center;padding:4rem 0;color:#fff;background:var(--ink);overflow:hidden}
+.slides,.slides img{position:absolute;inset:0;width:100%;height:100%}
+.hero .slides img{object-fit:cover;margin:0;border-radius:0;opacity:0;transform:scale(1.08);transition:opacity 1.2s,transform 7s}
+.hero .slides img.on{opacity:1;transform:none}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,45,.85),rgba(12,13,45,.35))}
+.hero .wrap{position:relative}.hero h1{max-width:16ch}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{border:2px solid var(--red);cursor:pointer;font:700 1rem Montserrat,sans-serif;text-align:center;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.ghost{background:transparent;border-color:#fff}
+.dots{display:flex;gap:.6rem;margin-top:2rem;align-items:center;flex-wrap:wrap}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:none;cursor:pointer;padding:0}
+.dots button[aria-current]{background:var(--sun);border-color:var(--sun)}
+.dots .pause{width:auto;height:auto;border-radius:20px;color:#fff;padding:.2rem .8rem;font:600 .8rem Montserrat,sans-serif}
+.two{align-items:center}.two img{width:100%;height:100%;max-height:420px;object-fit:cover}
+.alt{background:#fff6dc}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.card{background:#fff;color:var(--ink);border-radius:14px;padding:1.6rem;display:flex;flex-direction:column;border-top:6px solid var(--sun)}
+.card p{margin-bottom:1.4rem}.card .btn{margin-top:auto}
+.gallery{grid-template-columns:repeat(2,1fr);margin-top:0}
+#contact{text-align:center}
+@media(max-width:700px){.gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hero .slides img{transition:none;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a href="#accueil"><img src="assets/logo.jpg" alt="Binetnaa Bledna"></a>
-<nav><a href="#apropos">À propos</a><a href="#actions">Nos actions</a><a href="#aider">Nous aider</a><a href="#contact">Contact</a>
+<nav><a href="#apropos">À propos</a><a href="#equipe">L’équipe</a><a href="#actions">Nos actions</a><a href="#aider">Nous aider</a><a href="#contact">Contact</a>
 <a class="btn" href="https://www.helloasso.com/associations/binetnaa-bledna/formulaires/2" target="_blank" rel="noopener">Faire un don</a></nav>
 </div></header>
 <main>
-<div class="hero" id="accueil"><div class="wrap">
-<h1>Ensemble, pour que chacun vive dignement</h1>
+<div class="hero" id="accueil"><div class="slides" aria-hidden="true"><img src="assets/distribution.jpg" alt="" class=on><img src="assets/gouter.jpg" alt=""><img src="assets/paniers.jpg" alt=""><img src="assets/courses.jpg" alt=""><img src="assets/repas.jpg" alt=""><img src="assets/equipe.jpg" alt=""></div>
+<div class="wrap"><h1>Ensemble, pour que chacun vive dignement</h1>
 <p>Binetnaa Bledna collecte des dons et les distribue aux familles dans le besoin.</p>
-<a class="btn" href="#aider">Découvrir comment aider</a>
-<img src="assets/distribution.jpg" alt="Familles et bénévoles réunis lors d’une distribution en Tunisie">
-</div></div>
+<div class="actions"><a class="btn" href="https://www.helloasso.com/associations/binetnaa-bledna/formulaires/2" target="_blank" rel="noopener">Faire un don</a><a class="btn ghost" href="#aider">Découvrir comment aider</a></div>
+<div class="dots"><button class="pause">Pause</button></div></div></div>
 
 <section id="apropos"><div class="wrap two">
 <div><h2>À propos de nous</h2>
 <p>Nous croyons en un monde où chaque être humain peut vivre dignement. Notre mission est de collecter les dons de personnes généreuses pour les distribuer aux familles dans le besoin.</p>
 <p>Nous organisons des collectes de denrées alimentaires, de vêtements et de produits de première nécessité, que nos bénévoles distribuent. Nous croyons à l’affectation ciblée et personnalisée des dons.</p></div>
-<img src="assets/equipe.jpg" alt="L’équipe de bénévoles en gilets jaunes" loading="lazy">
+<img src="assets/distribution.jpg" alt="Distribution d’aide à des familles en Tunisie" loading="lazy">
 </div></section>
+
+<section class="alt" id="equipe"><div class="wrap"><h2>L’équipe</h2><div class="two">
+<img src="assets/equipe.jpg" alt="L’équipe de bénévoles en gilets jaunes" loading="lazy">
+<div><p>Nous sommes une petite équipe et nous assumons la responsabilité de la gestion de l’association. Nous adorons aider les enfants et le faisons avec passion.</p><br>
+<p>À nos côtés, des bénévoles préparent et distribuent les dons.</p></div></div></div></section>
 
 <section id="actions"><div class="wrap"><h2>Nos actions sur le terrain</h2>
 <div class="gallery">
@@ -68,11 +98,10 @@ footer{border-top:6px solid var(--sun);padding:1.5rem 0;font-size:.95rem}
 <figure><img src="assets/gouter.jpg" alt="Bénévoles distribuant un goûter à des enfants" loading="lazy"><figcaption><h3>Moments avec les enfants</h3>Goûter et petits cadeaux partagés en plein air.</figcaption></figure>
 </div></div></section>
 
-<section class="help" id="aider"><div class="wrap"><h2>Comment nous aider</h2>
-<div class="two">
-<div><h3>Donner de l’argent</h3><p>Faites un don en ligne via HelloAsso.</p><a class="btn" href="https://www.helloasso.com/associations/binetnaa-bledna/formulaires/2" target="_blank" rel="noopener">Faire un don</a></div>
-<div><h3>Donner des vêtements</h3><p>Contactez-nous pour savoir où déposer vos dons.</p></div>
-<div><h3>Devenir bénévole</h3><p>Rejoignez celles et ceux qui préparent et distribuent l’aide.</p><a class="btn" href="mailto:contact@binetnaabledna.org?subject=Devenir%20b%C3%A9n%C3%A9vole">Proposer mon aide</a></div>
+<section class="help" id="aider"><div class="wrap"><h2>Comment nous aider</h2><div class="cards">
+<div class="card"><h3>Envoyez vos dons</h3><p>Donnez en ligne, en un clic, via HelloAsso.</p><a class="btn" href="https://www.helloasso.com/associations/binetnaa-bledna/formulaires/2" target="_blank" rel="noopener">Faire un don</a></div>
+<div class="card"><h3>Donnez des vêtements</h3><p>Nous recevons les vêtements dans nos locaux et nos points relais.</p><a class="btn" href="#contact">Nous contacter</a></div>
+<div class="card"><h3>Devenez bénévole</h3><p>Nous avons toujours besoin de volontaires enthousiastes pour aider le plus de personnes possible.</p><a class="btn" href="mailto:contact@binetnaabledna.org?subject=Devenir%20b%C3%A9n%C3%A9vole">Proposer mon aide</a></div>
 </div></div></section>
 
 <section id="contact"><div class="wrap"><h2>Contact</h2>
@@ -83,5 +112,14 @@ footer{border-top:6px solid var(--sun);padding:1.5rem 0;font-size:.95rem}
 </div></section>
 </main>
 <footer><div class="wrap">Binetnaa Bledna, association à but non lucratif</div></footer>
+<script>
+const im=[...document.querySelectorAll('.slides img')],box=document.querySelector('.dots'),pause=box.querySelector('.pause');
+let n=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dots=im.map((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));b.onclick=()=>show(i);box.insertBefore(b,pause);return b});
+function show(i){im[n].classList.remove('on');dots[n].removeAttribute('aria-current');n=i;im[n].classList.add('on');dots[n].setAttribute('aria-current','true')}
+function label(){pause.textContent=run?'Pause':'Lecture'}
+pause.onclick=()=>{run=!run;label()};
+show(0);label();setInterval(()=>{if(run)show((n+1)%im.length)},5000);
+</script>
 </body>
 </html>
